@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>학교 게시판</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+    <div>
+        <h2>아이디어 뱅크</h2>
+        <p>+ 버튼 클릭후 의견을 남겨주세요</p>
+    </div>
+    <div class="nav-right">
+        <button class="notification-btn" id="notificationButton" aria-label="알림">🔔 <span id="notificationCount"></span></button>
+        <div id="notificationBox" class="notification-box hidden">
+            <div class="notification-heading">알림</div>
+            <div id="notificationList"><div class="notification-empty">새로운 알림이 없습니다.</div></div>
+        </div>
+        <button class="admin-login-link" id="adminLoginOpen">관리자</button>
+    </div>
+</header>
+
+<main class="container">
+    <section id="homePage">
+        <div class="section-title">내 게시글</div>
+        <div id="postList"><div class="empty">작성한 게시글이 없습니다.</div></div>
+    </section>
+
+    <section id="writePage" class="hidden">
+        <div class="section-title">게시글 작성</div>
+        <div class="form-box">
+            <input type="text" id="title" maxlength="150" placeholder="제목을 입력하세요">
+            <textarea id="content" maxlength="10000" placeholder="내용을 입력하세요"></textarea>
+            <button class="submit-btn" id="submitButton">제출</button>
+            <button class="home-btn" data-home>홈으로</button>
+        </div>
+    </section>
+
+    <section id="detailPage" class="hidden">
+        <div class="section-title">게시글</div>
+        <div id="detailPost"></div>
+        <button class="home-btn" data-home>홈으로</button>
+    </section>
+
+    <section id="adminLoginPage" class="hidden">
+        <div class="section-title">관리자 로그인</div>
+        <div class="form-box">
+            <input type="password" id="adminPassword" autocomplete="current-password" placeholder="관리자 비밀번호">
+            <button class="submit-btn" id="adminLoginButton">로그인</button>
+            <button class="home-btn" data-home>홈으로</button>
+        </div>
+    </section>
+
+    <section id="adminPage" class="hidden">
+        <div class="admin-header">
+            <div class="section-title">관리자 페이지</div>
+            <select id="statusFilter" aria-label="게시물 상태 필터">
+                <option value="all">전체 게시물</option>
+                <option value="pending">미확인</option>
+                <option value="approved">승인</option>
+                <option value="rejected">미승인</option>
+            </select>
+        </div>
+        <div id="adminPostList"></div>
+        <button class="admin-logout-btn" id="adminLogoutButton">관리자 로그아웃</button>
+        <button class="home-btn" data-home>홈으로</button>
+    </section>
+</main>
+
+<button class="add-btn" id="addBtn" aria-label="게시글 작성">+</button>
+<script src="app.js"></script>
+</body>
+</html>
